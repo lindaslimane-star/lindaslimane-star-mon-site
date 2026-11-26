@@ -1,0 +1,263 @@
+<div class="page-width">
+<!-- R92 · Module repousse capillaire (HTML + CSS + JS autonomes) -->
+<figure class="r92-rg" data-r92-rg
+  aria-label="Simulation illustrative de la repousse capillaire : cheveux plus forts, plus longs, plus épais ; moins de casse, moins de chute.">
+  <div class="r92-rg__panel">
+
+    <div class="r92-rg__media">
+      <video class="r92-rg__video" muted playsinline preload="none" disablepictureinpicture
+        aria-hidden="true" tabindex="-1" poster="{{ section.settings.poster_start | image_url: width: 600 }}" data-poster-end="{{ section.settings.poster_end | image_url: width: 600 }}">
+        <source data-src="{{ section.settings.video_webm }}" type="video/webm">
+        <source data-src="{{ section.settings.video_mp4 }}" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="r92-rg__chart">
+      <svg class="r92-rg__svg" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="r92rgUp" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0C3287" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#0C3287"/>
+          </linearGradient>
+          <linearGradient id="r92rgDown" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#95C3FB" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#95C3FB"/>
+          </linearGradient>
+        </defs>
+        <path class="r92-rg__curve r92-rg__curve--up" stroke="url(#r92rgUp)"
+          d="M24 150 C 120 150, 150 136, 200 104 S 300 44, 380 38"/>
+        <path class="r92-rg__curve r92-rg__curve--down" stroke="url(#r92rgDown)"
+          d="M24 150 C 120 150, 150 164, 200 196 S 300 256, 380 262"/>
+        <circle class="r92-rg__origin" cx="24" cy="150" r="2.4"/>
+        <circle class="r92-rg__tip r92-rg__tip--up" cx="380" cy="38" r="2.6"/>
+        <circle class="r92-rg__tip r92-rg__tip--down" cx="380" cy="262" r="2.6"/>
+      </svg>
+
+      <ul class="r92-rg__labels">
+        <li class="r92-rg__label r92-rg__label--up"   data-curve="up"   data-at="0.36">{{ section.settings.label_up_1 | escape }}</li>
+        <li class="r92-rg__label r92-rg__label--up"   data-curve="up"   data-at="0.66">{{ section.settings.label_up_2 | escape }}</li>
+        <li class="r92-rg__label r92-rg__label--up"   data-curve="up"   data-at="0.96">{{ section.settings.label_up_3 | escape }}</li>
+        <li class="r92-rg__label r92-rg__label--down" data-curve="down" data-at="0.52">{{ section.settings.label_down_1 | escape }}</li>
+        <li class="r92-rg__label r92-rg__label--down" data-curve="down" data-at="0.92">{{ section.settings.label_down_2 | escape }}</li>
+      </ul>
+    </div>
+
+  </div>
+  <figcaption class="r92-rg__note">Simulation illustrative. Courbes non quantitatives.</figcaption>
+</figure>
+
+<style>
+.r92-rg{
+  --r92-royal:#0C3287; --r92-soft:#95C3FB; --r92-off:#BCDAF2;
+  --r92-bg:#F4F8FD; --r92-ink:#000;
+  --r92-font:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  margin:0 auto; max-width:880px; font-family:var(--r92-font);
+  -webkit-font-smoothing:antialiased; color:var(--r92-ink);
+}
+.r92-rg *,.r92-rg *::before{box-sizing:border-box}
+.r92-rg__panel{
+  position:relative; display:grid; grid-template-columns:minmax(0,36%) minmax(0,1fr);
+  align-items:center; gap:clamp(24px,5vw,56px);
+  padding:clamp(20px,4.5vw,48px);
+  border-radius:22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%,rgba(188,218,242,.45),transparent 60%),
+    linear-gradient(180deg,#FAFCFF,var(--r92-bg));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(12,50,135,.05),0 24px 60px -40px rgba(12,50,135,.25);
+}
+/* fenêtre vidéo : verre très léger */
+.r92-rg__media{
+  position:relative; aspect-ratio:4/5; border-radius:16px; overflow:hidden;
+  background:var(--r92-off);
+  box-shadow:0 0 0 1px rgba(12,50,135,.08),0 18px 40px -28px rgba(12,50,135,.45);
+}
+.r92-rg__media::after{ /* reflet de verre */
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+}
+.r92-rg__video{display:block; width:100%; height:100%; object-fit:cover; transition:opacity .8s ease}
+
+/* courbes */
+.r92-rg__chart{position:relative; aspect-ratio:4/3; width:100%}
+.r92-rg__svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.r92-rg__curve{fill:none; stroke-width:1.3; stroke-linecap:round}
+.r92-rg__origin{fill:var(--r92-royal); opacity:.5}
+.r92-rg__tip--up{fill:var(--r92-royal)}
+.r92-rg__tip--down{fill:var(--r92-soft)}
+.r92-rg__tip{filter:drop-shadow(0 0 4px rgba(149,195,251,.9))}
+
+/* libellés (positionnés par JS sur la courbe ; sans JS : état final) */
+.r92-rg__labels{list-style:none; margin:0; padding:0; position:absolute; inset:0; pointer-events:none}
+.r92-rg__label{
+  position:absolute; left:var(--x,100%); top:var(--y,0); white-space:nowrap;
+  font-size:clamp(12px,1.55vw,14.5px); font-weight:300; letter-spacing:.02em; line-height:1;
+  transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);
+}
+.r92-rg__label::before{ /* fin repère vertical reliant le texte au point */
+  content:""; position:absolute; left:0; width:1px; height:14px; background:currentColor; opacity:.35;
+}
+.r92-rg__label--up{color:var(--r92-royal); transform:translate(-50%,calc(-100% - 22px))}
+.r92-rg__label--up::before{top:calc(100% + 5px); left:50%}
+.r92-rg__label--down{color:var(--r92-royal); opacity:.72; transform:translate(-50%,22px)}
+.r92-rg__label--down::before{bottom:calc(100% + 5px); left:50%}
+
+.r92-rg.is-anim .r92-rg__label{opacity:0}
+.r92-rg.is-anim .r92-rg__label--up{transform:translate(-50%,calc(-100% - 14px))}
+.r92-rg.is-anim .r92-rg__label--down{transform:translate(-50%,14px)}
+.r92-rg.is-anim .r92-rg__label--up.is-on{opacity:1; transform:translate(-50%,calc(-100% - 22px))}
+.r92-rg.is-anim .r92-rg__label--down.is-on{opacity:.72; transform:translate(-50%,22px)}
+.r92-rg .r92-rg__svg,.r92-rg__labels{transition:opacity .8s ease}
+.r92-rg.is-reset .r92-rg__svg,.r92-rg.is-reset .r92-rg__labels{opacity:0}
+.r92-rg.is-reset .r92-rg__video{opacity:.25}
+
+.r92-rg__note{
+  margin:12px 4px 0; text-align:right; font-size:10.5px; font-weight:300;
+  letter-spacing:.03em; color:rgba(0,0,0,.42);
+}
+
+@media (max-width:600px){
+  .r92-rg__panel{grid-template-columns:1fr; gap:28px; border-radius:18px}
+  .r92-rg__media{width:min(62%,240px); margin:0 auto}
+  .r92-rg__chart{margin:26px 0 22px}
+  .r92-rg__label{font-size:12.5px}
+  .r92-rg__note{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .r92-rg__label,.r92-rg__video,.r92-rg__svg,.r92-rg__labels{transition:none!important}
+}
+</style>
+
+<script>
+(function(){
+  "use strict";
+  var T = 10, HOLD = 3.2, FADE = 0.9;      // animation 10 s, pause sur l'état final, transition de boucle
+  var DRAW0 = 0.3, DRAW1 = 9.6;            // fenêtre de tracé des courbes, alignée sur la vidéo
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ease(x){ return x<=0?0:x>=1?1:0.5-0.5*Math.cos(Math.PI*x); }
+
+  function init(root){
+    if (root.__r92) return; root.__r92 = 1;
+    var video = root.querySelector(".r92-rg__video");
+    var curves = { up: root.querySelector(".r92-rg__curve--up"), down: root.querySelector(".r92-rg__curve--down") };
+    var tips   = { up: root.querySelector(".r92-rg__tip--up"),   down: root.querySelector(".r92-rg__tip--down") };
+    var labels = [].slice.call(root.querySelectorAll(".r92-rg__label"));
+    var len = { up: curves.up.getTotalLength(), down: curves.down.getTotalLength() };
+
+    // place chaque libellé sur sa courbe (coordonnées en % du viewBox 400×300)
+    labels.forEach(function(el){
+      var at = parseFloat(el.getAttribute("data-at")), c = el.getAttribute("data-curve");
+      var pt = curves[c].getPointAtLength(len[c]*at);
+      el.style.setProperty("--x", (pt.x/400*100)+"%");
+      el.style.setProperty("--y", (pt.y/300*100)+"%");
+      el._at = at; el._c = c;
+    });
+
+    function render(p){
+      ["up","down"].forEach(function(c){
+        curves[c].style.strokeDasharray = len[c];
+        curves[c].style.strokeDashoffset = len[c]*(1-p);
+        var pt = curves[c].getPointAtLength(len[c]*p);
+        tips[c].setAttribute("cx", pt.x); tips[c].setAttribute("cy", pt.y);
+        tips[c].style.opacity = p > 0.002 ? 1 : 0;
+      });
+      labels.forEach(function(el){ el.classList.toggle("is-on", p >= el._at); });
+    }
+
+    // Mouvement réduit : état final statique, aucune vidéo téléchargée.
+    if (reduce){
+      var end = video.getAttribute("data-poster-end");
+      if (end) video.setAttribute("poster", end);
+      render(1); return;
+    }
+
+    root.classList.add("is-anim");
+    render(0);
+
+    var loaded = false, useVideo = true, visible = false, raf = 0;
+    var phase = "play", clock = 0, last = 0, holdStart = 0;
+
+    function load(){
+      if (loaded) return; loaded = true;
+      [].forEach.call(video.querySelectorAll("source[data-src]"), function(s){ s.src = s.getAttribute("data-src"); });
+      video.preload = "auto"; video.load();
+      video.addEventListener("error", fallback, true);
+      video.addEventListener("canplay", function(){ if (visible && phase === "play" && video.paused && !video.ended) playVideo(); });
+    }
+    function fallback(){ useVideo = false; }
+    function playVideo(){
+      if (!useVideo) return;
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function(err){
+        // lecture auto refusée (économie d'énergie…) : horloge interne ; une interruption simple (AbortError) est ignorée
+        if (err && err.name !== "AbortError") useVideo = false;
+      });
+    }
+
+    // horloge maîtresse : la vidéo (synchro parfaite, y compris en cas de mise en mémoire tampon),
+    // sinon une horloge interne
+    function time(dt){
+      if (useVideo && video.readyState >= 2) { clock = video.currentTime; }
+      else if (!useVideo) { clock += dt; }
+      return Math.min(clock, T);
+    }
+
+    function frame(ts){
+      raf = 0; if (!visible) return;
+      var dt = last ? Math.min((ts-last)/1000, 0.1) : 0; last = ts;
+      if (phase === "play"){
+        var t = time(dt);
+        render(ease((t-DRAW0)/(DRAW1-DRAW0)));
+        if (t >= T - 0.04 || (useVideo && video.ended)){ phase = "hold"; holdStart = ts; render(1); }
+      } else if (phase === "hold"){
+        if (ts - holdStart > HOLD*1000){ phase = "reset"; holdStart = ts; root.classList.add("is-reset"); }
+      } else if (phase === "reset"){
+        if (ts - holdStart > FADE*1000){
+          clock = 0; render(0);
+          try { video.pause(); video.currentTime = 0; } catch(e){}
+          root.classList.remove("is-reset");
+          phase = "play"; playVideo();
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    function start(){ visible = true; last = 0; if (phase === "play") playVideo(); if (!raf) raf = requestAnimationFrame(frame); }
+    function stop(){ visible = false; if (useVideo && !video.paused) video.pause(); if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+
+    if (!("IntersectionObserver" in window)){ load(); start(); return; }
+    // précharge un peu avant l'arrivée à l'écran, démarre quand le module est réellement visible
+    new IntersectionObserver(function(e){ if (e[0].isIntersecting) load(); }, { rootMargin: "300px 0px" }).observe(root);
+    var inView = false;
+    new IntersectionObserver(function(e){ inView = e[0].isIntersecting; inView ? start() : stop(); }, { threshold: 0.45 }).observe(root);
+    document.addEventListener("visibilitychange", function(){ document.hidden ? stop() : (inView && start()); });
+  }
+
+  function boot(){ [].forEach.call(document.querySelectorAll("[data-r92-rg]"), init); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+  document.addEventListener("shopify:section:load", boot); // éditeur de thème Shopify
+})();
+</script>
+
+</div>
+
+{% schema %}
+{
+  "name": "R92 · Repousse animée",
+  "tag": "section",
+  "class": "r92-rg-section",
+  "settings": [
+    { "type": "url", "id": "video_webm", "label": "Vidéo WebM (URL Fichiers Shopify)" },
+    { "type": "url", "id": "video_mp4",  "label": "Vidéo MP4 (URL Fichiers Shopify)" },
+    { "type": "image_picker", "id": "poster_start", "label": "Image de départ (avant lecture)" },
+    { "type": "image_picker", "id": "poster_end",   "label": "Image finale (mouvement réduit)" },
+    { "type": "text", "id": "label_up_1",   "label": "Courbe montante · 1", "default": "Cheveux plus forts" },
+    { "type": "text", "id": "label_up_2",   "label": "Courbe montante · 2", "default": "Plus longs" },
+    { "type": "text", "id": "label_up_3",   "label": "Courbe montante · 3", "default": "Plus épais" },
+    { "type": "text", "id": "label_down_1", "label": "Courbe descendante · 1", "default": "Moins de casse" },
+    { "type": "text", "id": "label_down_2", "label": "Courbe descendante · 2", "default": "Moins de chute" }
+  ],
+  "presets": [{ "name": "R92 · Repousse animée" }],
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}
